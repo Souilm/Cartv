@@ -1,0 +1,239 @@
+{
+    "system": {
+        "name": "السيارة الذكية",
+        "version": "2.0.0",
+        "language": "ar",
+        "platform": "raspberry_pi",
+        "auto_start": true,
+        "web_interface": true,
+        "web_port": 5000,
+        "debug_mode": false,
+        "log_level": "INFO"
+    },
+    
+    "hardware": {
+        "raspberry_pi": {
+            "model": "4",
+            "memory": "4GB",
+            "storage": "32GB",
+            "gpio_enabled": true
+        },
+        "can_bus": {
+            "chip": "MCP2515",
+            "interrupt_pin": 25,
+            "spi_bus": 0,
+            "spi_device": 0
+        },
+        "obd2": {
+            "adapter": "ELM327",
+            "interface": "USB",
+            "auto_detect": true
+        },
+        "camera": {
+            "type": "CSI",
+            "model": "Camera Module V2",
+            "resolution": "1920x1080"
+        },
+        "display": {
+            "type": "7inch",
+            "touch_enabled": true,
+            "resolution": "800x480"
+        }
+    },
+    
+    "can_bus": {
+        "enabled": true,
+        "interface": "socketcan",
+        "channel": "can0",
+        "baudrate": 500000,
+        "monitor_ids": [
+            "0x0C6",
+            "0x103",
+            "0x126",
+            "0x201",
+            "0x2C0"
+        ],
+        "data_logging": {
+            "enabled": true,
+            "interval": 1,
+            "max_file_size": 10485760
+        }
+    },
+    
+    "obd2": {
+        "enabled": true,
+        "auto_detect": true,
+        "port": "/dev/ttyUSB0",
+        "baudrate": 38400,
+        "protocol": "auto",
+        "commands": [
+            "RPM",
+            "SPEED",
+            "COOLANT_TEMP",
+            "FUEL_LEVEL",
+            "THROTTLE_POS",
+            "ENGINE_LOAD",
+            "MAF",
+            "INTAKE_TEMP",
+            "RUN_TIME",
+            "DISTANCE_W_MIL"
+        ],
+        "trouble_codes": {
+            "auto_check": true,
+            "check_interval": 300
+        }
+    },
+    
+    "camera": {
+        "enabled": true,
+        "camera_type": "csi",
+        "resolution": "1920x1080",
+        "fps": 30,
+        "show_guidelines": true,
+        "guideline_color": "#00FF00",
+        "night_vision": true,
+        "night_threshold": 50,
+        "reverse_pin": 22,
+        "trigger_delay": 0.5,
+        "recording": {
+            "enabled": false,
+            "path": "videos/",
+            "max_clips": 100,
+            "clip_duration": 60
+        }
+    },
+    
+    "power": {
+        "enabled": true,
+        "acc_pin": 17,
+        "relay_pin": 27,
+        "shutdown_delay": 30,
+        "voltage_monitoring": {
+            "enabled": true,
+            "min_voltage": 11.5,
+            "max_voltage": 14.8,
+            "check_interval": 60
+        },
+        "battery_protection": {
+            "emergency_shutdown": true,
+            "low_voltage_shutdown": 11.0
+        }
+    },
+    
+    "cooling": {
+        "enabled": true,
+        "fan_pin": 18,
+        "temp_sensor_pin": 4,
+        "temp_threshold": 55,
+        "hysteresis": 5,
+        "pwm_frequency": 25000,
+        "fan_speeds": {
+            "min": 0,
+            "max": 100,
+            "off_threshold": 45,
+            "low_threshold": 55,
+            "medium_threshold": 65,
+            "high_threshold": 75
+        },
+        "monitoring": {
+            "interval": 5,
+            "log_interval": 60
+        }
+    },
+    
+    "audio": {
+        "enabled": true,
+        "output": "hdmi",
+        "input": null,
+        "volume": 80,
+        "muted": false,
+        "equalizer": {
+            "enabled": true,
+            "bass": {"freq": 100, "gain": 5, "q": 1.0},
+            "mid": {"freq": 1000, "gain": 3, "q": 1.0},
+            "treble": {"freq": 10000, "gain": 4, "q": 1.0}
+        },
+        "channels": 2,
+        "sample_rate": 44100,
+        "chunk_size": 1024,
+        "fader_balance": {
+            "front_rear": 0.0,
+            "left_right": 0.0
+        }
+    },
+    
+    "monitoring": {
+        "update_interval": 2.0,
+        "log_interval": 60,
+        "save_interval": 300,
+        "max_log_size": 10485760,
+        "data_retention": {
+            "logs_days": 30,
+            "data_days": 90,
+            "backup_days": 7
+        }
+    },
+    
+    "safety": {
+        "max_cpu_temp": 80,
+        "min_battery_voltage": 11.0,
+        "max_battery_voltage": 15.0,
+        "auto_shutdown": true,
+        "backup_on_shutdown": true,
+        "emergency_procedures": {
+            "overheat": "shutdown",
+            "low_battery": "warning",
+            "no_storage": "warning"
+        }
+    },
+    
+    "network": {
+        "wifi": {
+            "enabled": true,
+            "ssid": "",
+            "password": "",
+            "auto_connect": true
+        },
+        "bluetooth": {
+            "enabled": false,
+            "auto_pair": false
+        },
+        "web_server": {
+            "enabled": true,
+            "port": 5000,
+            "authentication": false,
+            "username": "admin",
+            "password": "admin123"
+        }
+    },
+    
+    "user_interface": {
+        "theme": "dark",
+        "language": "ar",
+        "units": "metric",
+        "notifications": {
+            "enabled": true,
+            "sound": true,
+            "popup": true
+        },
+        "dashboard": {
+            "refresh_rate": 2,
+            "show_all_data": false,
+            "auto_fullscreen": false
+        }
+    },
+    
+    "car_profile": {
+        "make": "Toyota",
+        "model": "Camry",
+        "year": 2020,
+        "engine": "2.5L",
+        "fuel_type": "gasoline",
+        "transmission": "automatic",
+        "custom": {
+            "can_ids": {},
+            "obd_commands": [],
+            "calibrations": {}
+        }
+    }
+}

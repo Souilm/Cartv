@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚗 لوحة قيادة السيارة الذكية</title>
+    
+    <!-- Bootstrap 5 Arabic -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .system-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .system-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .card-title {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .status-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .status-inactive {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .gauge-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        
+        .gauge-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .data-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .data-label {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .nav-tabs .nav-link {
+            color: #fff;
+            border: none;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: transparent;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        .btn-system {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        
+        .btn-system:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        .alert-system {
+            background: rgba(231, 76, 60, 0.2);
+            border-left: 5px solid var(--danger-color);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .logs-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .log-entry {
+            padding: 5px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-family: monospace;
+        }
+        
+        .log-error { color: #e74c3c; }
+        .log-warning { color: #f39c12; }
+        .log-info { color: #3498db; }
+        .log-success { color: #27ae60; }
+        
+        @media (max-width: 768px) {
+            .system-card {
+                margin-bottom: 15px;
+            }
+            
+            .data-value {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <div class="container-fluid">
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="bi bi-car-front"></i> لوحة قيادة السيارة الذكية</h1>
+                    <p class="mb-0">مراقبة وتحكم في أنظمة سيارتك الذكية</p>
+                </div>
+                <div class="col-md-4 text-start">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <div class="me-3">
+                            <span id="current-time">--:--:--</span>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-system dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear"></i> الإعدادات
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="showSettings()"><i class="bi bi-sliders"></i> إعدادات النظام</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="rebootSystem()"><i class="bi bi-arrow-clockwise"></i> إعادة تشغيل</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="shutdownSystem()"><i class="bi bi-power"></i> إيقاف النظام</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/logs"><i class="bi bi-journal-text"></i> السجلات</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شريط الحالة -->
+        <div class="row mb-4">
+            <div class="col">
+                <div class="system-card">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="data-value" id="cpu-temp">--°C</div>
+                                <div class="data-label">حرارة المعالج</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="data-value" id="battery-voltage">--V</div>
+                                <div class="data-label">جهد البطارية</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <div class="data-value" id="uptime">--:--:--</div>
+                                <div class="data-label">وقت التشغيل</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center">
+                                <span class="status-badge" id="system-status">جاري التحميل...</span>
+                                <div class="data-label mt-2">حالة النظام</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- تبويبات الأنظمة -->
+        <ul class="nav nav-tabs mb-4" id="systemTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="can-tab" data-bs-toggle="tab" data-bs-target="#can-tab-pane">
+                    <i class="bi bi-diagram-3"></i> CAN Bus
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="obd-tab" data-bs-toggle="tab" data-bs-target="#obd-tab-pane">
+                    <i class="bi bi-tools"></i> OBD-II
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="camera-tab" data-bs-toggle="tab" data-bs-target="#camera-tab-pane">
+                    <i class="bi bi-camera"></i> الكاميرا
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="power-tab" data-bs-toggle="tab" data-bs-target="#power-tab-pane">
+                    <i class="bi bi-battery-charging"></i> الطاقة
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cooling-tab" data-bs-toggle="tab" data-bs-target="#cooling-tab-pane">
+                    <i class="bi bi-fan"></i> التبريد
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="audio-tab" data-bs-toggle="tab" data-bs-target="#audio-tab-pane">
+                    <i class="bi bi-volume-up"></i> الصوت
+                </button>
+            </li>
+        </ul>
+        
+        <!-- محتوى التبويبات -->
+        <div class="tab-content" id="systemTabsContent">
+            <!-- CAN Bus -->
+            <div class="tab-pane fade show active" id="can-tab-pane" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="system-card">
+                            <h5 class="card-title"><i class="bi bi-diagram-3"></i> بيانات CAN Bus</h5>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">سرعة المحرك (RPM)</div>
+                                    <div class="data-value" id="can-rpm">0</div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">السرعة</div>
+                                    <div class="data-value" id="can-speed">0 كم/س</div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">حرارة المبرد</div>
+                                    <div class="data-value" id="can-coolant-temp">0°C</div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">مستوى الوقود</div>
+                                    <div class="data-value" id="can-fuel-level">0%</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-system w-100" onclick="refreshCanData()">
+                                <i class="bi bi-arrow-clockwise"></i> تحديث البيانات
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="system-card">
+                            <h5 class="card-title"><i class="bi bi-graph-up"></i> حالة CAN Bus</h5>
+                            <div class="mb-3">
+                                <span class="data-label">الحالة: </span>
+                                <span class="status-badge" id="can-status">غير معروف</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="data-label">القناة: </span>
+                                <span id="can-channel">can0</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="data-label">البيتريت: </span>
+                                <span id="can-baudrate">500000</span>
+                            </div>
+                            <div class="mb-3">
+                                <span class="data-label">آخر تحديث: </span>
+                                <span id="can-last-update">--:--:--</span>
+                            </div>
+                            <div class="btn-group w-100" role="group">
+                                <button class="btn btn-outline-system" onclick="startCanBus()">تشغيل</button>
+                                <button class="btn btn-outline-system" onclick="stopCanBus()">إيقاف</button>
+                                <button class="btn btn-outline-system" onclick="restartCanBus()">إعادة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OBD-II -->
+            <div class="tab-pane fade" id="obd-tab-pane" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="system-card">
+                            <h5 class="card-title"><i class="bi bi-tools"></i> تشخيص OBD-II</h5>
+                            <div id="obd-connection-status" class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> جاري الاتصال...
+                            </div>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">البروتوكول</div>
+                                    <div id="obd-protocol">--</div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="data-label">الأوامر المدعومة</div>
+                                    <div id="obd-supported">0</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-system w-100 mb-3" onclick="scanObd()">
+                                <i class="bi bi-search"></i> مسح الأعطال
+                            </button>
+                            <button class="btn btn-outline-system w-100" onclick="clearObdCodes()">
+                                <i class="bi bi-trash"></i> مسح الأكواد
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="system-card">
+                            <h5 class="card-title"><i class="bi bi-bug"></i> رموز الأعطال (DTC)</h5>
+                            <div class="logs-container" id="obd-trouble-codes">
+                                <div class="text-center text-muted py-4">
+                                    لا توجد أعطال
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- باقي الأنظمة... -->
+            <!-- (يمكن إضافة محتوى مشابه للأنظمة الأخرى) -->
+        </div>
+        
+        <!-- السجلات والإشعارات -->
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <div class="system-card">
+                    <h5 class="card-title"><i class="bi bi-journal-text"></i> سجلات النظام</h5>
+                    <div class="logs-container" id="system-logs">
+                        <!-- سيتم ملؤها بـ JavaScript -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="system-card">
+                    <h5 class="card-title"><i class="bi bi-bell"></i> الإشعارات</h5>
+                    <div id="system-notifications">
+                        <div class="alert-system mb-3">
+                            <i class="bi bi-exclamation-triangle"></i> نظام CAN Bus غير متصل
+                        </div>
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle"></i> نظام الطاقة يعمل
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-system w-100" onclick="clearNotifications()">
+                            <i class="bi bi-check-all"></i> مسح الكل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الفوتر -->
+        <footer class="text-center mt-5 mb-3">
+            <p class="text-muted">
+                <i class="bi bi-c-circle"></i> 2024 نظام السيارة الذكية | 
+                الإصدار: <span id="app-version">2.0.0</span> |
+                <span id="connection-status">🟢 متصل</span>
+            </p>
+        </footer>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    
+    <script>
+        // متغيرات النظام
+        let systemData = {
+            can_bus: {},
+            obd2: {},
+            camera: {},
+            power: {},
+            cooling: {},
+            audio: {},
+            system: {}
+        };
+        
+        let socket = null;
+        
+        // تهيئة النظام
+        document.addEventListener('DOMContentLoaded', function() {
+            connectWebSocket();
+            updateTime();
+            setInterval(updateTime, 1000);
+            setInterval(fetchSystemData, 2000);
+        });
+        
+        // الاتصال بـ WebSocket
+        function connectWebSocket() {
+            socket = io();
+            
+            socket.on('connect', () => {
+                console.log('✅ متصل بالخادم');
+                document.getElementById('connection-status').innerHTML = '🟢 متصل';
+            });
+            
+            socket.on('disconnect', () => {
+                console.log('❌ انقطع الاتصال');
+                document.getElementById('connection-status').innerHTML = '🔴 غير متصل';
+            });
+            
+            socket.on('system_update', (data) => {
+                updateDashboard(data);
+            });
+            
+            socket.on('log_entry', (log) => {
+                addLogEntry(log);
+            });
+        }
+        
+        // تحديث الوقت
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-SA');
+            const dateString = now.toLocaleDateString('ar-SA');
+            
+            document.getElementById('current-time').textContent = 
+                `${dateString} ${timeString}`;
+        }
+        
+        // جلب بيانات النظام
+        async function fetchSystemData() {
+            try {
+                const response = await fetch('/api/system/status');
+                const data = await response.json();
+                updateDashboard(data);
+            } catch (error) {
+                console.error('❌ خطأ في جلب البيانات:', error);
+            }
+        }
+        
+        // تحديث لوحة التحكم
+        function updateDashboard(data) {
+            systemData = data;
+            
+            // تحديث حالة النظام العامة
+            if (data.system) {
+                document.getElementById('cpu-temp').textContent = 
+                    `${data.system.cpu_temp?.toFixed(1) || '--'}°C`;
+                document.getElementById('battery-voltage').textContent = 
+                    `${data.system.battery_voltage?.toFixed(1) || '--'}V`;
+                document.getElementById('uptime').textContent = 
+                    formatUptime(data.system.uptime || 0);
+                document.getElementById('system-status').textContent = 
+                    data.system.status || 'غير معروف';
+                document.getElementById('system-status').className = 
+                    `status-badge status-${data.system.status_class || 'warning'}`;
+            }
+            
+            // تحديث بيانات CAN Bus
+            if (data.can_bus) {
+                document.getElementById('can-rpm').textContent = 
+                    data.can_bus.rpm || '0';
+                document.getElementById('can-speed').textContent = 
+                    `${data.can_bus.speed || '0'} كم/س`;
+                document.getElementById('can-coolant-temp').textContent = 
+                    `${data.can_bus.coolant_temp || '0'}°C`;
+                document.getElementById('can-fuel-level').textContent = 
+                    `${data.can_bus.fuel_level || '0'}%`;
+                document.getElementById('can-status').textContent = 
+                    data.can_bus.status || 'غير معروف';
+                document.getElementById('can-status').className = 
+                    `status-badge status-${data.can_bus.status_class || 'inactive'}`;
+                document.getElementById('can-last-update').textContent = 
+                    new Date().toLocaleTimeString('ar-SA');
+            }
+            
+            // تحديث حالة OBD-II
+            if (data.obd2) {
+                const statusDiv = document.getElementById('obd-connection-status');
+                if (data.obd2.connected) {
+                    statusDiv.className = 'alert alert-success';
+                    statusDiv.innerHTML = '<i class="bi bi-check-circle"></i> متصل بالسيارة';
+                } else {
+                    statusDiv.className = 'alert alert-warning';
+                    statusDiv.innerHTML = '<i class="bi bi-exclamation-triangle"></i> غير متصل';
+                }
+                
+                document.getElementById('obd-protocol').textContent = 
+                    data.obd2.protocol || '--';
+                document.getElementById('obd-supported').textContent = 
+                    data.obd2.supported_commands || '0';
+                
+                // تحديث رموز الأعطال
+                updateTroubleCodes(data.obd2.trouble_codes || []);
+            }
+        }
+        
+        // تنسيق وقت التشغيل
+        function formatUptime(seconds) {
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // تحديث رموز الأعطال
+        function updateTroubleCodes(codes) {
+            const container = document.getElementById('obd-trouble-codes');
+            
+            if (codes.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4">لا توجد أعطال</div>';
+                return;
+            }
+            
+            let html = '';
+            codes.forEach(code => {
+                html += `
+                    <div class="alert alert-danger mb-2">
+                        <strong>${code.code}</strong>: ${code.description || 'غير معروف'}
+                        <br><small class="text-muted">${code.status || ''}</small>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // إضافة مدخل سجل
+        function addLogEntry(log) {
+            const container = document.getElementById('system-logs');
+            const logEntry = document.createElement('div');
+            
+            logEntry.className = `log-entry log-${log.level}`;
+            logEntry.innerHTML = `
+                <span class="text-muted">[${log.timestamp}]</span>
+                <span class="ms-2">${log.message}</span>
+            `;
+            
+            container.prepend(logEntry);
+            
+            // حفظ آخر 50 مدخلاً فقط
+            const entries = container.getElementsByClassName('log-entry');
+            if (entries.length > 50) {
+                container.removeChild(entries[entries.length - 1]);
+            }
+        }
+        
+        // دوال التحكم
+        function refreshCanData() {
+            fetch('/api/can/refresh', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('✅ تم تحديث بيانات CAN:', data);
+                    showNotification('تم تحديث بيانات CAN Bus', 'success');
+                })
+                .catch(error => {
+                    console.error('❌ خطأ في تحديث CAN:', error);
+                    showNotification('فشل تحديث بيانات CAN', 'error');
+                });
+        }
+        
+        function startCanBus() {
+            fetch('/api/can/start', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('✅ تم تشغيل CAN Bus:', data);
+                    showNotification('تم تشغيل نظام CAN Bus', 'success');
+                })
+                .catch(error => {
+                    console.error('❌ خطأ في تشغيل CAN:', error);
+                    showNotification('فشل تشغيل نظام CAN', 'error');
+                });
+        }
+        
+        function stopCanBus() {
+            fetch('/api/can/stop', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('✅ تم إيقاف CAN Bus:', data);
+                    showNotification('تم إيقاف نظام CAN Bus', 'warning');
+                })
+                .catch(error => {
+                    console.error('❌ خطأ في إيقاف CAN:', error);
+                    showNotification('فشل إيقاف نظام CAN', 'error');
+                });
+        }
+        
+        function scanObd() {
+            fetch('/api/obd/scan', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('✅ تم مسح الأعطال:', data);
+                    showNotification('تم مسح أعطال OBD-II', 'success');
+                })
+                .catch(error => {
+                    console.error('❌ خطأ في مسح الأعطال:', error);
+                    showNotification('فشل مسح أعطال OBD-II', 'error');
+                });
+        }
+        
+        function clearObdCodes() {
+            if (confirm('هل أنت متأكد من رغبتك في مسح جميع رموز الأعطال؟')) {
+                fetch('/api/obd/clear', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('✅ تم مسح الأكواد:', data);
+                        showNotification('تم مسح رموز الأعطال', 'success');
+                    })
+                    .catch(error => {
+                        console.error('❌ خطأ في مسح الأكواد:', error);
+                        showNotification('فشل مسح رموز الأعطال', 'error');
+                    });
+            }
+        }
+        
+        function rebootSystem() {
+            if (confirm('هل تريد إعادة تشغيل النظام؟ قد يستغرق هذا بضع دقائق.')) {
+                fetch('/api/system/reboot', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification('جاري إعادة تشغيل النظام...', 'info');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 5000);
+                    });
+            }
+        }
+        
+        function shutdownSystem() {
+            if (confirm('⚠️ تحذير: هذا سيوقف النظام تماماً. هل أنت متأكد؟')) {
+                fetch('/api/system/shutdown', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        showNotification('جاري إيقاف النظام...', 'warning');
+                    });
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            // تنفيذ بسيط للإشعارات
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show`;
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // إزالة تلقائية بعد 5 ثواني
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+        
+        function clearNotifications() {
+            const container = document.getElementById('system-notifications');
+            container.innerHTML = '<div class="text-center text-muted py-3">لا توجد إشعارات</div>';
+        }
+        
+        function showSettings() {
+            // يمكن تنفيذ نافذة إعدادات منبثقة
+            alert('نافذة الإعدادات قيد التطوير...');
+        }
+    </script>
+</body>
+</html>

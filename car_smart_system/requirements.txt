@@ -1,0 +1,50 @@
+# نظام السيارة الذكية - متطلبات الرازبيري باي
+# ===========================================
+
+# الأساسيات
+RPi.GPIO==0.7.1
+spidev==3.6
+smbus2==0.4.2
+
+# نظام CAN Bus
+python-can==4.3.1
+
+# نظام OBD-II
+python-obd==0.7.1
+pyserial==3.5
+
+# نظام الكاميرا
+opencv-python==4.8.1
+picamera2==0.3.10
+numpy==1.24.3
+
+# نظام الصوت
+pyaudio==0.2.13
+pygame==2.5.2
+
+# المراقبة والنظام
+psutil==5.9.6
+gpiozero==2.0
+Adafruit_DHT==1.4.0
+
+# واجهة المستخدم
+tkinter  # مثبت مسبقاً على Raspberry Pi OS
+Pillow==10.1.0
+
+# البيانات والتسجيل
+pyyaml==6.0
+pandas==2.1.4
+openpyxl==3.1.2
+
+# الشبكات والتواصل
+requests==2.31.0
+websockets==12.0
+Flask==3.0.0
+
+# التواريخ والأوقات
+python-dateutil==2.8.2
+pytz==2023.3
+
+# أدوات التطوير
+black==23.11.0
+pylint==3.0.2

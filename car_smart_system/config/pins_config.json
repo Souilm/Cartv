@@ -1,0 +1,122 @@
+{
+    "gpio_configuration": {
+        "mode": "BCM",
+        "warnings": false
+    },
+    
+    "power_management": {
+        "acc_sensor": {
+            "pin": 17,
+            "pull_up_down": "PUD_DOWN",
+            "description": "سلك ACC (12V عند تشغيل السيارة)"
+        },
+        "power_relay": {
+            "pin": 27,
+            "initial_state": "HIGH",
+            "description": "ريلي فصل الطاقة (HIGH = موصل)"
+        },
+        "battery_voltage": {
+            "pin": null,
+            "adc_channel": 0,
+            "description": "قراءة جهد البطارية عبر ADC"
+        }
+    },
+    
+    "camera_system": {
+        "reverse_trigger": {
+            "pin": 22,
+            "pull_up_down": "PUD_DOWN",
+            "description": "إشارة وضع الرجوع (HIGH عند الرجوع)"
+        },
+        "camera_led": {
+            "pin": 23,
+            "initial_state": "LOW",
+            "description": "إضاءة كاميرا الرجوع"
+        }
+    },
+    
+    "cooling_system": {
+        "fan_control": {
+            "pin": 18,
+            "pwm_frequency": 25000,
+            "description": "تحكم PWM بالمروحة"
+        },
+        "temperature_sensor": {
+            "pin": 4,
+            "sensor_type": "DHT22",
+            "description": "مستشعر درجة الحرارة"
+        },
+        "overheat_led": {
+            "pin": 24,
+            "initial_state": "LOW",
+            "description": "تحذير ارتفاع الحرارة"
+        }
+    },
+    
+    "can_bus": {
+        "mcp2515": {
+            "interrupt": 25,
+            "cs_pin": 8,
+            "spi_bus": 0,
+            "spi_device": 0,
+            "description": "وحدة MCP2515 CAN Bus"
+        }
+    },
+    
+    "user_interface": {
+        "buttons": {
+            "menu_button": {
+                "pin": 5,
+                "pull_up_down": "PUD_UP",
+                "description": "زر القائمة"
+            },
+            "volume_up": {
+                "pin": 6,
+                "pull_up_down": "PUD_UP",
+                "description": "رفع الصوت"
+            },
+            "volume_down": {
+                "pin": 13,
+                "pull_up_down": "PUD_UP",
+                "description": "خفض الصوت"
+            },
+            "camera_toggle": {
+                "pin": 19,
+                "pull_up_down": "PUD_UP",
+                "description": "تفعيل/تعطيل الكاميرا"
+            }
+        },
+        
+        "leds": {
+            "system_status": {
+                "pin": 26,
+                "initial_state": "LOW",
+                "description": "LED حالة النظام"
+            },
+            "can_status": {
+                "pin": 20,
+                "initial_state": "LOW",
+                "description": "LED حالة CAN Bus"
+            },
+            "camera_status": {
+                "pin": 21,
+                "initial_state": "LOW",
+                "description": "LED حالة الكاميرا"
+            }
+        }
+    },
+    
+    "expansion_pins": {
+        "reserved": [2, 3, 14, 15, 16],
+        "available": [7, 9, 10, 11, 12, 25],
+        "description": "دبابيس متاحة للتوسعات المستقبلية"
+    },
+    
+    "safety_notes": [
+        "استخدم مقاومات سحب لأزرار الإدخال",
+        "تأكد من تيار خرج GPIO لا يتجاوز 16mA",
+        "استخدم منظم جهد خارجي للتحكم بالمروحة",
+        "افصل الطاقة قبل تعديل التوصيلات",
+        "وثق جميع التوصيلات للصيانة المستقبلية"
+    ]
+}
